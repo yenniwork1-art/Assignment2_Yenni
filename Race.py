@@ -13,8 +13,8 @@ finish_point = Win_h - 80
 #make a horse class
 class Horse:
     def __init__(self, speed, y, image, window):
-        self.x = start_point
-        self.y = y
+        self.x_pos = start_point
+        self.y_pos = y
         self.window = window
         self.image = image
         self.dice = Dice(speed)
@@ -24,16 +24,16 @@ class Horse:
 
     def move(self):
         steps = self.dice.roll()
-        self.x += steps
+        self.x_pos += steps
         self.image.move(steps, 0)
         return steps
 
     def crossed_finish_line(self, finish_x):
-        return self.x >= finish_x
+        return self.x_pos >= finish_x
 
     def change_lane(self, new_y):
-        new_position = new_y - self.y
-        self.y = new_y
+        new_position = new_y - self.y_pos
+        self.y_pos = new_y
         if self.image.canvas is not None:
             self.image.move(0,new_position)
 
